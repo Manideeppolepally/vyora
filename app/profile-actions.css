@@ -1,0 +1,40 @@
+.profile-summary .profile-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: #cf2838;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  touch-action: manipulation;
+}
+.profile-logout svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: currentColor;
+}
+@media (hover: hover) {
+  .profile-summary .profile-logout:hover { background: #bc2030; }
+}
+.profile-summary .profile-logout:active { background: #a71929; }
+.profile-summary .profile-logout:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.profile-summary .profile-logout:disabled {
+  background: #9e2430;
+  cursor: wait;
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .account-card .profile-summary { flex-wrap: wrap; gap: 12px; }
+  .profile-summary .edit-profile,
+  .profile-summary .profile-logout { width: 100%; }
+}
