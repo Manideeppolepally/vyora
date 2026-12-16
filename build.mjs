@@ -45,7 +45,9 @@ function changePublicJS(code,ui){
 
 const page=changePublicJS(read(file),read("app/google-entry.js"))
 new Script(page)
-const dawn=read("app/dawn.css")
+const launch=read("app/dawn.js")
+new Script(launch)
+const dawn=read("app/dawn.css")+'</style><script>'+launch+'</script>'
 const digest=createHash("sha256").update(page).update(dawn).digest("hex").slice(0,16)
 const name="page-"+digest+".js"
 write(dir+name,page)
@@ -55,8 +57,8 @@ for (const file of ["index.html","index.txt","__next.__PAGE__.txt","sw.js"]) {
   assert.ok(input.includes(previous))
   let value=input.replaceAll(previous,name)
   if(file==="index.html"){
-    const splash='<style id="vyora-dawn">'+dawn+'</style>'
-    const old=/<style id="vyora-dawn">[\s\S]*?<\/style>/
+    const splash='<style id="vyora-dawn">'+dawn
+    const old=/<style id="vyora-dawn">[\s\S]*?<\/style>(?:<script>[\s\S]*?<\/script>)?/
     value=old.test(value)?value.replace(old,()=>splash):value.replace("</head>",()=>splash+"</head>")
     assert.ok(value.includes(splash))
   }
