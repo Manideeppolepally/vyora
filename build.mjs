@@ -34,10 +34,6 @@ function changePublicJS(code,ui){
   once(edit,edit+','+profileStyle+','+logout.replace('{disabled:c,','{className:"profile-logout",type:"button","aria-busy":c,disabled:c,'))
   const mount='(0,a.jsxs)("div",{className:"account-actions",'
   once(mount,'(0,a.jsx)(VyoraReview,{kit:'+kit+'}),!e.google&&'+mount)
-  const session='!a&&!sa)try{let{user:s}=await so("session")'
-  once(session,'!a&&!sa&&!vyoraQuery("appLogin"))try{let{user:s}=await so("session")')
-  const provider='return(0,a.jsx)(sn.Provider,{value:'
-  once(provider,'vyoraRememberLogin();'+provider)
   const reset='(0,a.jsxs)(eS,{variant:"outline",disabled:x,onClick:()=>d("password")'
   once(reset,'!h.google&&'+reset)
   once('title:"@"+h.username,close:b','title:h.google?h.name:"@"+h.username,close:b')

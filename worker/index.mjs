@@ -169,7 +169,24 @@ async function handle(request, env, action) {
     return login(m)
   }
   if(["googleStart","googleFinish","googleCode"].includes(action))return googleEntry({action,env,data,mobile,request,query,now,login,throttle})
+  if(action==="membershipStatus"&&!mobile){
+    if(!digest)return reply({stage:"idle"})
+    const proof=await sha("wait:"+token)
+    const record=await query(
+      "SELECT g.status,g.member_id FROM gym_google_challenges c JOIN gym_google g ON c.kind='wait:'||g.request_id WHERE c.digest=? AND c.expires_at>?",
+      proof,now).first()
+    if(!record)return reply({stage:"idle"})
+    if(record.status==="pending")return reply({stage:"pending"})
+    if(record.status==="denied")return reply({stage:"denied"})
+    if(record.status!=="approved"||!record.member_id)return denied()
+    const member=await query("SELECT m.* FROM members m JOIN gym_google g ON g.member_id=m.id WHERE m.id=? AND m.enabled=1 AND m.role='member' AND g.status='approved'",record.member_id).first()
+    if(!member)return reply({stage:"paused"})
+    const claimed=await query("DELETE FROM gym_google_challenges WHERE digest=? AND expires_at>? RETURNING kind",proof,now).first()
+    if(!claimed)return reply({stage:"idle"})
+    return login({...member,google:true})
+  }
   if (action === "logout") {
+    if(digest)await query("DELETE FROM gym_google_challenges WHERE digest=?",await sha("wait:"+token)).run()
     if (digest) await query("DELETE FROM sessions WHERE digest=?", digest).run()
     return reply({ ok: true }, 200, mobile ? undefined : "")
   }
@@ -619,7 +636,7 @@ async function googleEntry({action,env,data,mobile,request,query,now,login,throt
   if(!/^[0-9]+-[\w-]+\.apps\.googleusercontent\.com$/.test(client))
     return fail("Google access is awaiting gym setup. Existing members can use their gym login.",503)
   if(action==="googleStart"){
-    if(!["join","login","nativeJoin","nativeLogin"].includes(data.intent))return fail("Select a sign-in option.")
+    if(!["continue","join","login","nativeJoin","nativeLogin"].includes(data.intent))return fail("Select a sign-in option.")
     // Check key availability before inviting the user to choose a Google account.
     try{await googleKeys(now)}catch(e){return verificationFailure(e)}
     const nonce=random()
@@ -636,14 +653,21 @@ async function googleEntry({action,env,data,mobile,request,query,now,login,throt
   if(!gate)return fail("This Google sign-in expired. Please try again.",403)
   const joining=gate.kind==="join"||gate.kind==="nativeJoin"
   const {sub,email}=verified
-  if(joining){
+  if(joining||gate.kind==="continue"){
     await query("INSERT OR IGNORE INTO gym_google(subject,request_id,email,status,created_at) VALUES(?,?,?,'pending',?)",sub,crypto.randomUUID(),email,now).run()
   }
   const row=await query("SELECT * FROM gym_google WHERE subject=?",sub).first()
-  if(!row)return joining?fail("Unable to save your request. Please try again.",503):reply({stage:"unknown"})
+  if(!row)return (joining||gate.kind==="continue")?fail("Unable to save your request. Please try again.",503):reply({stage:"unknown"})
   if(row.status==="denied")return reply({stage:"denied"})
   if(row.status==="pending"){
     const sent=await notifyGymOwner(await gymMailSettings(env,query),query,row,now)
+    if(gate.kind==="continue"&&!mobile){
+      // Browser proof of verified signup only. This is never a workout session.
+      const ticket=random()
+      await query("INSERT INTO gym_google_challenges(digest,kind,expires_at) VALUES(?,?,?)",
+        await sha("wait:"+ticket),"wait:"+row.request_id,now+86400).run()
+      return reply({stage:"pending",sent},200,ticket)
+    }
     return reply({stage:"pending",sent})
   }
   if(row.status!=="approved"||!row.member_id)return denied()

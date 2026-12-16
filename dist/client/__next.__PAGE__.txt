@@ -3,7 +3,7 @@
 3:I[74581,[],""]
 7:I[61304,[],"ClientPageRoot"]
 8:"static/chunks/716-805f005a205c0002.js"
-9:"static/chunks/app/page-1bbcca9e7fdeca74.js"
+9:"static/chunks/app/page-648c403cb0032b65.js"
 a:I[24160,["716","$8","974","$9"],"default"]
 d:I[90484,[],"OutletBoundary"]
 e:"$Sreact.suspense"

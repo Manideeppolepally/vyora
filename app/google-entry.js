@@ -1,13 +1,5 @@
 const VYORA_ENTRY_CSS=".vyora-choice{display:flex;gap:4px;padding:4px;background:#18181d;border:1px solid #35353b;border-radius:18px}\n.vyora-choice button{flex:1;font-size:15px;min-height:44px;border-radius:14px;font-weight:650;color:#c7c7ce}\n.vyora-choice button[aria-pressed=true],.vyora-browser{background:var(--accent,#f5fa48);color:#101014}\n.vyora-entry .access-heading h1{font-size:clamp(32px,6vw,44px);line-height:1.08;overflow-wrap:anywhere}\n.vyora-google{display:grid;justify-items:center;min-width:0;gap:8px;color:#c7c7ce;font-size:14px}\n.vyora-google>div:first-child{width:100%;max-width:400px;min-width:0;overflow:hidden;border-radius:32px}\n.vyora-google>div:first-child:empty{display:none}\n.vyora-google>div:first-child>div{min-height:40px}\n.vyora-pin{font:600 clamp(16px,4.5vw,21px) monospace;letter-spacing:.02em;text-align:center;padding:16px 4px;border-radius:14px;background:#202026;color:var(--accent,#f5fa48)}\n.vyora-browser{display:block;padding:16px;text-align:center;font-size:16px;font-weight:700;text-decoration:none;border-radius:15px}\n.vyora-entry .access-help{min-height:44px;font-size:14px}\n.vyora-entry .access-right{min-width:0}.vyora-entry .access-form{max-width:400px}.vyora-entry .access-help{color:#f3f4a6}.vyora-entry .access-heading p{max-width:390px}.vyora-entry .vyora-help{justify-self:center;width:100%;color:#b9b9c4;font-size:14px;text-align:center;line-height:1.55;margin-top:-8px}.vyora-help summary{cursor:pointer;list-style:none;padding:7px}.vyora-help summary::-webkit-details-marker{display:none}.vyora-help summary:hover,.vyora-choice button:not([aria-pressed=true]):hover{color:white}.vyora-help p{padding:6px 4px}.vyora-help[open]{border:1px solid #35353b;border-radius:16px;padding:8px 14px;background:#18181d}.vyora-google{width:100%}.vyora-choice button:focus-visible,.vyora-help summary:focus-visible{outline:2px solid white;outline-offset:2px}.vyora-entry .access-help:last-child{border-top:1px solid #2b2b32;padding-top:15px;margin-top:-8px}\n@media(max-width:760px){.vyora-entry .access-image{height:clamp(148px,32svh,355px)}.vyora-entry .access-form{gap:16px}.vyora-entry .access-right{padding-bottom:max(20px,env(safe-area-inset-bottom))}}\n@media(max-height:650px) and (max-width:760px){.vyora-entry .access-image{height:132px}.vyora-entry .access-form{gap:12px}.vyora-entry .access-heading h1{font-size:30px}}"
 function vyoraQuery(key){return new URLSearchParams(window.location.search).get(key)}
-function vyoraRememberLogin(){try{localStorage.setItem("vyora.hasLogin","1")}catch{}}
-function vyoraScreenMode(notice){
-  if(vyoraQuery("review")==="members")return "login"
-  const app=vyoraQuery("appLogin")
-  if(app==="login"||app==="join")return app
-  try{if(notice||localStorage.getItem("vyora.hasLogin")==="1")return "login"}catch{}
-  return notice?"login":"join"
-}
 let vyoraGoogleLoader=null
 function vyoraLoadGoogle(){
   if(window.google?.accounts?.id)return Promise.resolve(window.google.accounts.id)
@@ -26,31 +18,62 @@ function vyoraLoadGoogle(){
   return vyoraGoogleLoader
 }
 function VyoraEntry({kit,enter,notice}){
-  const {jsx:h,jsxs:hs,useEffect,useState,useRef,api,Username,Password,Btn,native,origin}=kit
-  const [mode,modeSet]=useState(()=>vyoraScreenMode(notice))
+  const {jsx:h,jsxs:hs,useEffect,useState,useRef,api,Btn}=kit
   const [busy,wait]=useState(false),[ready,setReady]=useState(false),[error,warn]=useState(notice||"")
   const [info,update]=useState(null),[retry,reload]=useState(0)
   const target=useRef(null)
   const review=vyoraQuery("review")==="members"
-  const pairing=["login","join"].includes(vyoraQuery("appLogin"))
-  const join=mode==="join",legacy=mode==="password"
-  function switchTo(next){
-    update(null);warn("");setReady(false);modeSet(next);reload(v=>v+1)
+  const stage=info?.stage
+  function finish(result){
+    warn("")
+    if(result.user)return enter(result.user)
+    if(!["pending","denied","paused"].includes(result.stage))throw Error("Login was interrupted. Please retry.")
+    update(result)
   }
-  function finish(r){
-    if(r.user){vyoraRememberLogin();enter(r.user);return}
-    if(!r.stage)throw Error("Sign-in was not completed.")
-    if(["pending","approved","device"].includes(r.stage))vyoraRememberLogin()
-    update(r);warn("")
+  async function switchAccount(){
+    wait(true)
+    try{await api("logout");update(null);warn("");reload(v=>v+1)}
+    catch(e){warn(e.message)}finally{wait(false)}
   }
   useEffect(()=>{
-    if(legacy||native||info)return
+    if(stage!=="pending")return
+    let active=true,running=false,delay=5000
+    async function check(){
+      if(!active||running||document.hidden)return
+      running=true
+      try{
+        const result=await api("membershipStatus")
+        if(!active)return
+        warn("")
+        if(result.stage==="idle"){
+          const current=await api("session")
+          if(active)current.user?enter(current.user):update({stage:"expired"})
+        }else if(result.stage!=="pending")finish(result)
+      }catch{if(active)warn("Connection interrupted. We’ll check again automatically.")}
+      finally{running=false}
+    }
+    let timer
+    async function tick(){
+      await check()
+      delay=Math.min(60000,delay*1.4)
+      if(active)timer=setTimeout(tick,delay)
+    }
+    timer=setTimeout(tick,delay)
+    document.addEventListener("visibilitychange",check)
+    window.addEventListener("online",check)
+    return ()=>{active=false;clearTimeout(timer);document.removeEventListener("visibilitychange",check);window.removeEventListener("online",check)}
+  },[stage])
+  useEffect(()=>{
+    if(info)return
     let active=true,submitting=false,timer
     const holder=target.current
     setReady(false)
     async function makeButton(){
       try{
-        const intent=pairing?(join?"nativeJoin":"nativeLogin"):mode
+        const previous=await api("membershipStatus")
+        if(!active)return
+        if(previous.stage!=="idle"){finish(previous);return}
+        const intent="continue"
         const config=await api("googleStart",{intent})
         if(!active)return
         const g=await vyoraLoadGoogle()
@@ -69,66 +92,37 @@ function VyoraEntry({kit,enter,notice}){
         holder.replaceChildren()
         const width=Math.max(200,Math.min(400,Math.floor(holder.clientWidth||holder.parentElement?.clientWidth||260)))
         g.renderButton(holder,{type:"standard",theme:"outline",size:"large",shape:"pill",
-          text:join?"signup_with":"signin_with",logo_alignment:"left",width})
+          text:"continue_with",logo_alignment:"left",width})
         setReady(true)
         timer=setTimeout(()=>{if(active&&!submitting)reload(v=>v+1)},540000)
       }catch(e){if(active)warn(e.message)}
     }
     void makeButton()
     return ()=>{active=false;clearTimeout(timer);holder?.replaceChildren()}
-  },[mode,retry,info])
-  async function manual(event){
-    event.preventDefault()
-    if(busy)return
-    const fields=new FormData(event.currentTarget)
-    wait(true);warn("")
-    try{
-      const out=legacy?await api("login",{username:fields.get("username"),password:fields.get("password")}):await api("googleCode",{code:fields.get("code")})
-      finish(out)
-    }catch(e){warn(e.message)}finally{wait(false)}
-  }
-  const stage=info?.stage
+  },[retry,info])
   const screens={
-    pending:["Awaiting approval",info?.sent?"Your request was sent to the gym owner. Once approved, log in with the same Google account.":"Your request is saved. Ask the gym owner to review it in Profile → Membership requests."],
-    approved:["You’re approved","Log in with the same Google account to open your workouts."],
-    unknown:["New to Vyora?","This Google account hasn’t requested membership yet. Create an account to ask the gym owner for access."],
+    pending:["Awaiting approval","Your request is with the gym owner. This page opens your workouts automatically once approved. You can also return in this browser within 24 hours."],
+    denied:["Request declined","Contact the gym owner if you think this was a mistake."],
     paused:["Access paused","Ask the gym owner to reactivate your membership."],
-    denied:["Request declined","Please contact the gym owner if you think this was a mistake."],
-    device:["Return to the app","Enter this one-time code in the Vyora app within two minutes. Keep it private."]
+    expired:["Session expired","Use Google again to check your existing request."]
   }
-  const [title,copy]=screens[stage]||(legacy?[review?"Gym owner login":"Gym login",review?"Log in as the gym owner to review new members.":"Use your existing gym username and password."]:
-    join?["Create account","Sign up with Google to request access. Your gym owner will review your membership."]:
-    review?["Gym owner login","Sign in with your gym owner Google account to review membership requests."]:
-    ["Welcome back","Log in with the Google account your gym approved."])
-  const link=(label,to)=>h("button",{type:"button",className:"access-help",disabled:busy,onClick:()=>switchTo(to),children:label})
-  const toggle=(label,to)=>h("button",{type:"button",disabled:busy,"aria-pressed":mode===to,onClick:()=>switchTo(to),children:label})
+  const [title,copy]=screens[stage]||(review?["Gym owner login","Use your gym owner Google account to review requests."]:["Log in to Vyora","New here? Continue with Google to request gym access. Approved members go straight to their workouts."])
   return hs("div",{className:"access-page vyora-entry",children:[
     h("style",{children:VYORA_ENTRY_CSS}),
     hs("div",{className:"access-image",children:[
       h("img",{src:"/login.webp",alt:"",fetchPriority:"high"}),
       hs("div",{className:"access-brand",children:[h("img",{src:"/logo.svg",alt:""}),"vyora"]})
     ]}),
-    h("div",{className:"access-right",children:hs("form",{method:"post",className:"access-form",onSubmit:legacy||(native&&!join&&!info)?manual:e=>e.preventDefault(),children:[
-      !legacy&&!info&&hs("div",{className:"vyora-choice",role:"group","aria-label":"Member access",children:[toggle("Sign up","join"),toggle("Log in","login")]}),
+    h("div",{className:"access-right",children:hs("div",{className:"access-form",children:[
       hs("div",{className:"access-heading","aria-live":"polite",children:[hs("h1",{children:[title,h("em",{children:"."})]}),h("p",{children:copy})]}),
-      stage==="device"&&h("output",{className:"vyora-pin",children:info.code}),
-      info&&stage!=="device"&&h(Btn,{type:"button",onClick:()=>switchTo(stage==="unknown"?"join":"login"),children:stage==="unknown"?"Create account":"Go to login"}),
-      info&&stage==="device"&&link("Get a new code","login"),
-      !info&&legacy&&h(Username,{}),!info&&legacy&&h(Password,{}),
-      !info&&legacy&&h(Btn,{type:"submit",disabled:busy,children:busy?"Logging in…":"Log in"}),
-      !legacy&&!native&&!info&&hs("div",{className:"vyora-google",children:[
-        h("div",{ref:target,"aria-label":join?"Sign up with Google":"Sign in with Google",style:{pointerEvents:busy?"none":"auto"}}),
+      !info&&hs("div",{className:"vyora-google",children:[
+        h("div",{ref:target,"aria-label":"Continue with Google",style:{pointerEvents:busy?"none":"auto"}}),
         (busy||(!ready&&!error))&&h("div",{role:"status",children:busy?"Checking account…":"Connecting to Google…"})
       ]}),
-      !legacy&&native&&!info&&h("a",{className:"vyora-browser",target:"_blank",rel:"noopener noreferrer",href:origin+"/?appLogin="+mode,children:join?"Sign up with Google":"Continue with Google"}),
-      !legacy&&native&&!info&&!join&&hs("label",{className:"credential",children:["Code from your browser",h("input",{style:{border:"1px solid #43434a",borderRadius:12,padding:14,width:"100%",fontSize:16,background:"#17171a",color:"white"},name:"code",placeholder:"XXXX-XXXX-XXXX-XXXX",autoComplete:"one-time-code",required:true,maxLength:22})]}),
-      !legacy&&native&&!info&&!join&&h(Btn,{type:"submit",disabled:busy,children:busy?"Verifying…":"Finish login"}),
       error&&h("p",{role:"alert",className:"access-error",children:error}),
-      error&&!ready&&!native&&!legacy&&!info&&link("Retry Google",mode),
-      !legacy&&!native&&!info&&ready&&h("details",{className:"vyora-help",children:[h("summary",{children:"Trouble with Google?"},"summary"),h("p",{children:"Open Vyora in Safari or Chrome and allow pop-ups. If Google says this site is blocked, ask the gym owner to authorize the Vyora address in Google Cloud."},"help"),h("button",{className:"access-help",type:"button",disabled:busy,onClick:()=>switchTo(mode),children:"Retry Google"},"retry")]}),
-      !pairing&&!info&&(legacy?link("Back to Google login","login"):link("Log in with a gym username","password")),
-      pairing&&!info&&h("small",{children:"After signing in, return to the Vyora app."})
-    ]},mode)})
+      error&&!ready&&!info&&h("button",{className:"access-help",onClick:()=>reload(v=>v+1),children:"Retry Google"}),
+      info&&h("button",{type:"button",className:"access-help",disabled:busy,onClick:switchAccount,children:stage==="expired"?"Continue to login":"Use another account"})
+    ]})})
   ]})
 }
 function VyoraReview({kit}){
