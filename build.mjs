@@ -45,7 +45,8 @@ function changePublicJS(code,ui){
 
 const page=changePublicJS(read(file),read("app/google-entry.js"))
 new Script(page)
-const digest=createHash("sha256").update(page).digest("hex").slice(0,16)
+const dawn=read("app/dawn.css")
+const digest=createHash("sha256").update(page).update(dawn).digest("hex").slice(0,16)
 const name="page-"+digest+".js"
 write(dir+name,page)
 for (const file of ["index.html","index.txt","__next.__PAGE__.txt","sw.js"]) {
@@ -53,6 +54,12 @@ for (const file of ["index.html","index.txt","__next.__PAGE__.txt","sw.js"]) {
   const input=read(path)
   assert.ok(input.includes(previous))
   let value=input.replaceAll(previous,name)
+  if(file==="index.html"){
+    const splash='<style id="vyora-dawn">'+dawn+'</style>'
+    const old=/<style id="vyora-dawn">[\s\S]*?<\/style>/
+    value=old.test(value)?value.replace(old,()=>splash):value.replace("</head>",()=>splash+"</head>")
+    assert.ok(value.includes(splash))
+  }
   if(file==="sw.js"){
     // The exported service worker can start with a blank line.
     const cacheName="const name='vyora-"+digest+"';"

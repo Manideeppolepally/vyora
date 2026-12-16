@@ -1,0 +1,74 @@
+/* Document-only artwork. React can restore the current session underneath. */
+@media (prefers-reduced-motion: no-preference) {
+  html::before, html::after, body::before, body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    visibility: hidden;
+    z-index: 2147483644;
+    animation: dawn-exit 340ms 1210ms cubic-bezier(.22,.8,.28,1) both;
+  }
+  html::before {
+    inset: 0;
+    background: #090705;
+  }
+  body::before {
+    inset: 0;
+    z-index: 2147483645;
+    background:
+      linear-gradient(#13100655,transparent 30%,#100c0788 52%,#090705 91%),
+      radial-gradient(ellipse at 0 0,#ffbd7988,transparent 65%) no-repeat,
+      url(/photos/planner.webp) center/cover no-repeat;
+    filter: saturate(.58) sepia(.15);
+    animation: dawn-scene 1550ms both;
+  }
+  body::after, html::after {
+    left: max(9vw,env(safe-area-inset-left));
+    z-index: 2147483646;
+    color: white;
+    animation-timing-function: cubic-bezier(.22,.8,.28,1);
+  }
+  body::after {
+    content: "vyora";
+    top: 69%;
+    font: 850 min(13vw,6.3dvh)/1 "Manrope Variable",sans-serif;
+    letter-spacing: -.06em;
+    padding-left: 1.24em;
+    background: url(/logo.svg) left center/1em no-repeat;
+    animation-name: dawn-word;
+    animation-duration: 1550ms;
+    animation-delay: 0ms;
+  }
+  html::after {
+    content: "SHOW UP FOR YOU";
+    top: 78%;
+    font: 600 min(2.7vw,1.31dvh) Arial,sans-serif;
+    letter-spacing: .34em;
+    padding-bottom: 1.4em;
+    background: linear-gradient(#f4fa48,#f4fa48) left bottom/4.44em 1px no-repeat;
+    animation-name: dawn-caption;
+    animation-duration: 1550ms;
+    animation-delay: 0ms;
+  }
+  @keyframes dawn-exit {
+    from {visibility:visible;opacity:1}
+    to {visibility:hidden;opacity:0}
+  }
+  @keyframes dawn-scene {
+    0% {visibility:visible;opacity:0;transform:scale(1.09);background-position:center,-30vw 0,center}
+    43% {opacity:1}
+    78% {opacity:1;visibility:visible}
+    100% {visibility:hidden;opacity:0;transform:scale(1);background-position:center,40vw 0,center}
+  }
+  @keyframes dawn-word {
+    0%,11% {visibility:visible;opacity:0;transform:translateX(-12%)}
+    50%,78% {visibility:visible;opacity:1;transform:none}
+    100% {visibility:hidden;opacity:0}
+  }
+  @keyframes dawn-caption {
+    0%,30% {visibility:visible;opacity:0;transform:translateY(30%);background-size:0 1px}
+    60% {opacity:1;transform:none}
+    68%,78% {visibility:visible;opacity:1;background-size:4.44em 1px}
+    100% {visibility:hidden;opacity:0}
+  }
+}
