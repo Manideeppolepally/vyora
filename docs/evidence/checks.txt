@@ -1,0 +1,185 @@
+Deployed application 4707fabe90f28dda86c1cc1865ce1f5ed0435989
+First clean run
+✔ bench acceptance, incomplete, 1, 8, 15 reps and skipped exercises (5.032701ms)
+✔ weekly running records, baseline and ties, legacy names (20.553858ms)
+✔ local civil days and week start across DST (0.469644ms)
+✔ pause and resume use timestamps, exactly one finish (1.654839ms)
+✔ manual steps, overlap, energy and CSV rules (1.20357ms)
+✔ v1 upgrade, protected backup excludes sync, rejects corruption and account mismatch (1451.720122ms)
+✔ v1 upgrade retains original vault, salt and sessions, closes setup (1301.861694ms)
+✔ concurrent activation, access controls, password rotation, disabling, expiry and limits (1864.443754ms)
+✔ verified subject only, repeated sign-in, mail failure, approval race, single-use waiting cookie and native code (573.606313ms)
+✔ reject forged, stale, reused, unverified, wrong issuer and audience credentials (138.212294ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4926.128228
+  ✓  1 tests/workflow.spec.ts:45:1 › two contexts • signed identity, reload, approval, scheduled bench, recovery and portable restore (45.4s)
+  ✓  2 tests/workflow.spec.ts:157:1 › Dawn, viewport sweep, service worker cache and offline login lock (10.9s)
+  ✓  3 tests/workflow.spec.ts:216:1 › encrypted fallback, failed saves, stale tabs, account isolation and corrupt records (20.7s)
+  3 passed (1.6m)
+Expanded verification checkout 265e3b57f1578bac7369b41206e69daba4b0036a
+✔ bench acceptance, incomplete, 1, 8, 15 reps and skipped exercises (6.39432ms)
+✔ weekly running records, baseline and ties, legacy names (10.277127ms)
+✔ local civil days and week start across DST (0.406467ms)
+✔ pause and resume use timestamps, exactly one finish (0.636304ms)
+✔ manual steps, overlap, energy and CSV rules (0.809677ms)
+✔ v1 upgrade, protected backup excludes sync, rejects corruption and account mismatch (1037.771437ms)
+✔ update waits for activation, cleans stale Vyora caches only, and notification opens Today (12.029238ms)
+✔ v1 upgrade retains original vault, salt and sessions, closes setup (591.356788ms)
+✔ concurrent activation, access controls, password rotation, disabling, expiry and limits (1702.747562ms)
+✔ verified subject only, repeated sign-in, mail failure, approval race, single-use waiting cookie and native code (259.980751ms)
+✔ reject forged, stale, reused, unverified, wrong issuer and audience credentials (85.886041ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3211.076457
+│ 0000_gym.sql    │ ✅     │
+│ 0000_gym.sql    │ ✅     │
+│ 0001_google.sql │ ✅     │
+│ 0000_gym.sql    │ ✅     │
+│ 0001_google.sql │ ✅     │
+│ 0002_mail.sql   │ ✅     │
+│ 0000_gym.sql    │ ✅     │
+│ 0001_google.sql │ ✅     │
+│ 0002_mail.sql   │ ✅     │
+│ 0003_sender.sql │ ✅     │
+│ 0000_gym.sql    │ ✅     │
+│ 0001_google.sql │ ✅     │
+│ 0002_mail.sql   │ ✅     │
+│ 0003_sender.sql │ ✅     │
+│ 0004_access.sql │ ✅     │
+72 exercises, 144 positions, 238 media files
+  ✓  1 tests/workflow.spec.ts:45:1 › two contexts • signed identity, reload, approval, scheduled bench, recovery and portable restore (26.3s)
+  ✓  2 tests/workflow.spec.ts:157:1 › Dawn, viewport sweep, service worker cache and offline login lock (7.2s)
+  ✓  3 tests/workflow.spec.ts:216:1 › encrypted fallback, failed saves, stale tabs, account isolation and corrupt records (10.4s)
+  ✓  4 tests/workflow.spec.ts:293:1 › move a protected backup to a second origin without sharing browser storage (8.2s)
+  4 passed (58.1s)
+Total Upload: 38.19 KiB / gzip: 14.22 KiB
+Total Upload: 38.19 KiB / gzip: 14.22 KiB
+Staging
+https://vyora-v2-staging.manideep-reviews.workers.dev 262 of 262 verified byte-for-byte, 6088553 bytes
+Owner route Log in to Vyora.
+Entry Log in to Vyora. width 390
+Owner session OK
+Saved 60 kg × 10 on staging after reload
+SW activated [ 'vyora-shell-838454e39cffe56e' ]
+Errors online []
+Offline entry Log in to Vyora.
+Owner created and found password member
+Member saved reading and reloaded
+Protected export, clear, confirmed restore, reload and reading matched
+Owner disabled user, access ended
+Script errors []
+login 200 owner
+password 200 true
+logout 200 true
+login 200 owner
+Rotated with unchanged vault and member ID
+logout 200 true
+Production
+https://vyora-v2-production.manideep-reviews.workers.dev 262 of 262 verified byte-for-byte, 6088553 bytes
+/ 6290 bytes
+/gym-owner 6290 bytes
+/_next/static/chunks/app/page-9ba24399c81ec474.js 99244 bytes
+/photos/planner.webp 17150 bytes
+/login.webp 72298 bytes
+/photos/positions/barbell-bench-press-end.webp 20954 bytes
+/sw.js 12884 bytes
+/manifest.webmanifest 455 bytes
+/api/gym/session 46 bytes
+/api/gym/membershipStatus 16 bytes
+Owner route Set up your gym.
+Entry Log in to Vyora. width 390
+SW activated [ 'vyora-shell-838454e39cffe56e' ]
+Errors online []
+Offline entry Log in to Vyora.
+Limited network, planner failure, review link, login visible after 3209 ms
+Keyboard user-to-password focus OK
+Navigation [ 'response', 392, 'DOMContentLoaded', 991, 'FCP', 1008 ]
+Path /gym-owner/ Set up your gym.
+Path /?phone=1 Log in to Vyora.
+
+Final release b4f85a106acd0e45f19d4c9c3cf527b07068e649
+✔ bench acceptance, incomplete, 1, 8, 15 reps and skipped exercises (4.700048ms)
+✔ weekly running records, baseline and ties, legacy names (10.915004ms)
+✔ local civil days and week start across DST (1.164217ms)
+✔ pause and resume use timestamps, exactly one finish (2.74535ms)
+✔ manual steps, overlap, energy and CSV rules (4.323096ms)
+✔ v1 upgrade, protected backup excludes sync, rejects corruption and account mismatch (2179.024716ms)
+✔ update waits for activation, cleans stale Vyora caches only, and notification opens Today (6.582842ms)
+✔ v1 upgrade retains original vault, salt and sessions, closes setup (1686.069197ms)
+✔ concurrent activation, access controls, password rotation, disabling, expiry and limits (2482.218803ms)
+✔ verified subject only, repeated sign-in, mail failure, approval race, single-use waiting cookie and native code (519.114066ms)
+✔ reject forged, stale, reused, unverified, wrong issuer and audience credentials (82.454559ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5754.082493
+72 exercises, 144 positions, 238 media files
+App shell 81bf5a21eeb96f23 260 eligible assets, 6 inline scripts
+Total Upload: 38.19 KiB / gzip: 14.22 KiB
+Total Upload: 38.19 KiB / gzip: 14.22 KiB
+  ✓  1 tests/workflow.spec.ts:45:1 › two contexts • signed identity, reload, approval, scheduled bench, recovery and portable restore (28.0s)
+  ✓  2 tests/workflow.spec.ts:157:1 › Dawn, viewport sweep, service worker cache and offline login lock (8.2s)
+  ✓  3 tests/workflow.spec.ts:216:1 › encrypted fallback, failed saves, stale tabs, account isolation and corrupt records (17.1s)
+  ✓  4 tests/workflow.spec.ts:293:1 › move a protected backup to a second origin without sharing browser storage (12.3s)
+  ✓  5 tests/workflow.spec.ts:344:1 › open original AES-GCM envelopes and limit adoption of plaintext v1 to a consenting owner (13.4s)
+  5 passed (1.5m)
+Final staging
+/ 6290 bytes
+/gym-owner 6290 bytes
+/_next/static/chunks/app/page-ea74372ecc0eaf60.js 99245 bytes
+/photos/planner.webp 17150 bytes
+/login.webp 72298 bytes
+/photos/positions/barbell-bench-press-end.webp 20954 bytes
+/sw.js 12884 bytes
+/manifest.webmanifest 455 bytes
+/api/gym/session 45 bytes
+/api/gym/membershipStatus 16 bytes
+Owner route Log in to Vyora.
+Entry Log in to Vyora. width 390
+Owner session OK
+Staging original encrypted record read, upgraded and reloaded. Fallback removed.
+Saved 60 kg × 10 on staging after reload
+SW activated [ 'vyora-shell-81bf5a21eeb96f23' ]
+Errors online []
+Offline entry Log in to Vyora.
+https://vyora-v2-staging.manideep-reviews.workers.dev 262 of 262 verified byte-for-byte, 6088550 bytes
+Final production
+/ 6290 bytes
+/gym-owner 6290 bytes
+/_next/static/chunks/app/page-ea74372ecc0eaf60.js 99245 bytes
+/photos/planner.webp 17150 bytes
+/login.webp 72298 bytes
+/photos/positions/barbell-bench-press-end.webp 20954 bytes
+/sw.js 12884 bytes
+/manifest.webmanifest 455 bytes
+/api/gym/session 46 bytes
+/api/gym/membershipStatus 16 bytes
+Owner route Set up your gym.
+Entry Log in to Vyora. width 390
+SW activated [ 'vyora-shell-81bf5a21eeb96f23' ]
+Errors online []
+Offline entry Log in to Vyora.
+https://vyora-v2-production.manideep-reviews.workers.dev 261 of 262 verified byte-for-byte, 6088110 bytes
+Unverified paths [ '_next/static/BaPn_nAXSsK5MEUnt4VPQ/_buildManifest.js' ]
+Retried _buildManifest.js directly. HTTP 200, all 440 bytes matched (cmp).
+Android debug
+BUILD SUCCESSFUL in 41s
+64 actionable tasks: 3 executed, 61 up-to-date
+43a6831a525b2a5d09f3abc778787ae2c84a83a21c3d367bd9eea47da8244108  android/app/build/outputs/apk/debug/app-debug.apk
+Final production repeat after propagation
+https://vyora-v2-production.manideep-reviews.workers.dev 262 of 262 verified byte-for-byte, 6088550 bytes
