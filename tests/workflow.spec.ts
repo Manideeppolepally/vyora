@@ -340,3 +340,128 @@ test('move a protected backup to a second origin without sharing browser storage
     await page.context().close()
   }
 })
+
+test('open original AES-GCM envelopes and limit adoption of plaintext v1 to a consenting owner', async ({
+  browser,
+}) => {
+  const g = await gym(),
+    bootstrap = await g.activate()
+  const owner = bootstrap.body.user
+  await g.send(
+    'create',
+    { account: owner.id, username: 'legacy-member', password },
+    bootstrap.cookie,
+  )
+  const member = (
+    await g.send('login', { username: 'legacy-member', password })
+  ).body.user
+  const context = await browser.newContext({
+    serviceWorkers: 'block',
+    reducedMotion: 'reduce',
+  })
+  await fixture(context, g)
+  const p = await context.newPage()
+  await p.goto('/')
+  await labelInput(p, 'username').waitFor()
+  // Independent v1 data, without defaults from the schema under test.
+  const day = await p.evaluate(() => {
+    const d = new Date()
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 10)
+  })
+  const legacy = (steps: number) =>
+    JSON.stringify({
+      version: 1,
+      prefs: {
+        name: '',
+        age: 0,
+        height: 0,
+        weight: 0,
+        unit: 'kg',
+        distance: 'km',
+        steps: 10000,
+        cal: 500,
+        sunday: false,
+        rest: 90,
+        reminder: '',
+      },
+      draft: Array.from({ length: 7 }, () => ({
+        name: '',
+        rest: false,
+        groups: [],
+        ex: [],
+        minutes: 0,
+      })),
+      plan: null,
+      template: 'Week',
+      saved: '',
+      history: [],
+      custom: [],
+      library: [],
+      live: null,
+      read: '',
+      activity: { [day]: { steps, label: '', other: 0 } },
+    })
+  const key = await crypto.subtle.importKey(
+    'raw',
+    Buffer.from(member.vault, 'hex'),
+    'AES-GCM',
+    false,
+    ['encrypt'],
+  )
+  const iv = randomBytes(12)
+  const cipher = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    key,
+    Buffer.from(legacy(3412)),
+  )
+  const storageKey = 'vyora.member.' + member.id
+  await p.evaluate(
+    ([storageKey, box, raw]) => {
+      localStorage.setItem(storageKey, box)
+      localStorage.setItem('vyora.v1', raw)
+    },
+    [
+      storageKey,
+      JSON.stringify({
+        iv: iv.toString('base64'),
+        cipher: Buffer.from(cipher).toString('base64'),
+      }),
+      legacy(8912),
+    ],
+  )
+  async function signIn(name: string) {
+    await labelInput(p, 'username').fill(name)
+    await labelInput(p, 'password').fill(password)
+    await button(p, 'Log in').click()
+    await expect(p.locator('h1')).toContainText('Today')
+    await p.goto('/#steps')
+  }
+  await signIn('legacy-member')
+  await expect(labelInput(p, 'steps')).toHaveValue('3412')
+  expect(await p.evaluate(() => !!localStorage.getItem('vyora.v1'))).toBe(true)
+  await labelInput(p, 'steps').fill('3413')
+  await button(p, 'Save readings').click()
+  await expect(p.getByText('Activity saved')).toBeVisible()
+  expect(
+    await p.evaluate((k) => localStorage.getItem(k), storageKey),
+  ).toBeNull()
+  await p.reload()
+  await expect(labelInput(p, 'steps')).toHaveValue('3413')
+  await p.goto('/#settings')
+  await button(p, 'Log out').click()
+  await labelInput(p, 'username').waitFor()
+  let prompted = false
+  p.on('dialog', (d) => {
+    prompted = d.message().includes('legacy owner vault')
+    return d.accept()
+  })
+  await signIn('owner')
+  expect(prompted).toBe(true)
+  await expect(labelInput(p, 'steps')).toHaveValue('8912')
+  expect(await p.evaluate(() => localStorage.getItem('vyora.v1'))).toBeNull()
+  await p.reload()
+  await expect(labelInput(p, 'steps')).toHaveValue('8912')
+  await context.close()
+})

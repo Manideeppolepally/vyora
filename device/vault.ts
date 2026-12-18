@@ -40,7 +40,9 @@ async function open(box: Box, key: CryptoKey, aad: string) {
     {
       name: 'AES-GCM',
       iv: bytes(box.iv),
-      additionalData: box.rev ? encode(aad + ':' + box.rev) : undefined,
+      // Legacy vaults omitted AAD. Some Web Crypto implementations reject
+      // an explicitly undefined BufferSource before attempting decryption.
+      ...(box.rev ? { additionalData: encode(aad + ':' + box.rev) } : {}),
     },
     key,
     bytes(box.cipher),
