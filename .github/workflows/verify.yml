@@ -1,0 +1,39 @@
+name: Verify Vyora
+on:
+  pull_request:
+  push:
+    branches: [main, rebuild-v2]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck && npm run lint && npm test
+      - run: npm run setup && npm run migrate
+      - run: npm run audit:assets && git diff --exit-code docs/assets.csv
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npx wrangler deploy --env staging --dry-run
+      - run: git rev-parse HEAD > revision.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: release-evidence
+          path: |
+            revision.txt
+            test-results/*.png
+          retention-days: 14

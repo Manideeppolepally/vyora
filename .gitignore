@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+.local/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+.DS_Store

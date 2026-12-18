@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">vyora</string>
+    <string name="title_activity_main">vyora</string>
+    <string name="package_name">app.vyora.gym</string>
+    <string name="custom_url_scheme">app.vyora.gym</string>
+</resources>

@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "group": "Chest",
+    "cues": [
+      "Plant both feet and draw your shoulder blades together. Use safety arms or a spotter.",
+      "Lower the bar to your mid to lower chest with wrists stacked over elbows.",
+      "Press up and slightly back over your shoulders without bouncing."
+    ],
+    "labels": [
+      "Bar above shoulders",
+      "Bar near mid-chest"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "group": "Chest",
+    "cues": [
+      "Use a low incline and plant your feet. Start with the weights over your upper chest.",
+      "Bend your elbows slightly toward your sides as you lower the weights.",
+      "Keep your shoulders against the bench as you press back up."
+    ],
+    "labels": [
+      "Arms extended",
+      "Weights by chest"
+    ]
+  },
+  {
+    "id": "cable-chest-fly",
+    "name": "Cable Chest Fly",
+    "group": "Chest",
+    "cues": [
+      "Stand centered between the pulleys with a stable stance. Keep your ribs down.",
+      "For this high-to-low fly, keep a soft bend in your elbows and sweep your hands together in front of your lower chest.",
+      "Return slowly and stop before your shoulders roll forward."
+    ],
+    "labels": [
+      "Arms open wide",
+      "Hands meet low"
+    ]
+  },
+  {
+    "id": "machine-chest-press",
+    "name": "Machine Chest Press",
+    "group": "Chest",
+    "cues": [
+      "Adjust the seat so the handles line up with the middle of your chest.",
+      "Keep your head neutral and back supported as you press the handles away.",
+      "Let your elbows travel back under control without lifting your shoulders."
+    ],
+    "labels": [
+      "Handles at chest",
+      "Arms extended forward"
+    ]
+  },
+  {
+    "id": "dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "group": "Chest",
+    "cues": [
+      "Support your upper back and head on the bench. Hold one dumbbell securely with both hands.",
+      "Keep your ribs down and elbows slightly bent as the weight moves behind your head.",
+      "Stop at a comfortable stretch and pull the weight back above your chest."
+    ],
+    "labels": [
+      "Weight above chest",
+      "Arms reach back"
+    ]
+  },
+  {
+    "id": "push-ups",
+    "name": "Push-ups",
+    "group": "Chest",
+    "cues": [
+      "Set your hands just wider than your shoulders and brace from head to heels.",
+      "Lower your chest between your hands with elbows angled slightly back.",
+      "Press the floor away, lifting your shoulders and hips together."
+    ],
+    "labels": [
+      "High plank",
+      "Chest near floor"
+    ]
+  },
+  {
+    "id": "decline-bench-press",
+    "name": "Decline Bench Press",
+    "group": "Chest",
+    "cues": [
+      "Support your head and back on the decline bench. Secure your legs and use a spotter to unrack the bar.",
+      "Set your shoulder blades against the pad and lower the bar to your lower chest.",
+      "Keep your wrists stacked over elbows and press back up without bouncing."
+    ],
+    "labels": [
+      "Bar over shoulders",
+      "Bar at lower chest"
+    ]
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "group": "Chest",
+    "cues": [
+      "Lie flat with your feet planted and a dumbbell over each shoulder.",
+      "Lower the weights beside your chest with your forearms nearly vertical.",
+      "Push up together while keeping both shoulders against the pad."
+    ],
+    "labels": [
+      "Weights above shoulders",
+      "Weights beside chest"
+    ]
+  },
+  {
+    "id": "pec-deck-fly",
+    "name": "Pec Deck Fly",
+    "group": "Chest",
+    "cues": [
+      "Adjust the seat so the handles meet at chest height. Rest your back against the pad.",
+      "Keep a slight bend in your elbows as you bring the handles together.",
+      "Open slowly to a comfortable stretch without letting the stack drop."
+    ],
+    "labels": [
+      "Arms spread apart",
+      "Handles together"
+    ]
+  },
+  {
+    "id": "incline-barbell-press",
+    "name": "Incline Barbell Press",
+    "group": "Chest",
+    "cues": [
+      "Use a low incline, safety arms or a spotter, and a grip just outside shoulder width.",
+      "Keep your upper back steady and lower the bar toward your upper chest.",
+      "Press back over your shoulders with your wrists straight."
+    ],
+    "labels": [
+      "Bar over shoulders",
+      "Bar near upper chest"
+    ]
+  },
+  {
+    "id": "chest-dips",
+    "name": "Chest Dips",
+    "group": "Chest",
+    "cues": [
+      "Support yourself on parallel bars and lean forward slightly.",
+      "Bend your elbows and lower only as far as your shoulders feel comfortable.",
+      "Press down through both hands while keeping the forward lean."
+    ],
+    "labels": [
+      "Lean forward",
+      "Elbows bent back"
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "group": "Back",
+    "cues": [
+      "Secure your thighs under the pad. Take a comfortable overhand grip wider than your shoulders.",
+      "Keep a slight backward lean as you pull the bar in front of you toward your upper chest.",
+      "Guide the bar back overhead without rocking your torso."
+    ],
+    "labels": [
+      "Arms overhead",
+      "Bar near upper chest"
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "name": "Barbell Row",
+    "group": "Back",
+    "cues": [
+      "Hinge at the hips with soft knees. Brace your trunk and keep your neck in line with your back.",
+      "Pull the bar toward your lower ribs, keeping it close to your legs.",
+      "Straighten your arms under control without changing your back angle."
+    ],
+    "labels": [
+      "Bar below knees",
+      "Bar at lower ribs"
+    ]
+  },
+  {
+    "id": "seated-cable-row",
+    "name": "Seated Cable Row",
+    "group": "Back",
+    "cues": [
+      "Plant both feet and sit tall with your arms extended.",
+      "Pull the handle to your lower ribs with your elbows near your sides.",
+      "Let your arms reach forward again without swinging your torso."
+    ],
+    "labels": [
+      "Arms reaching forward",
+      "Handle near ribs"
+    ]
+  },
+  {
+    "id": "single-arm-dumbbell-row",
+    "name": "Single-arm Dumbbell Row",
+    "group": "Back",
+    "cues": [
+      "Brace one hand on a bench and keep your hips level.",
+      "Pull the dumbbell toward your hip, leading with your elbow.",
+      "Lower to a full reach without twisting your trunk."
+    ],
+    "labels": [
+      "Weight below shoulder",
+      "Elbow drawn back"
+    ]
+  },
+  {
+    "id": "pull-ups",
+    "name": "Pull-ups",
+    "group": "Back",
+    "cues": [
+      "Take a comfortable overhand grip wider than your shoulders. Keep your legs still.",
+      "Pull your elbows toward your sides until your chin clears the bar comfortably.",
+      "Lower smoothly without kicking or dropping into the bottom."
+    ],
+    "labels": [
+      "Wide overhand grip",
+      "Chin clears bar"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Deadlift",
+    "group": "Back",
+    "cues": [
+      "Stand with the bar over midfoot. Hinge, grip the bar and brace your trunk.",
+      "Push the floor away and keep the bar close as hips and shoulders rise together.",
+      "Stand tall, then hinge first and bend your knees as the bar passes them."
+    ],
+    "labels": [
+      "Bar over midfoot",
+      "Hips extended"
+    ]
+  },
+  {
+    "id": "chin-ups",
+    "name": "Chin-ups",
+    "group": "Back",
+    "cues": [
+      "Grip the bar with palms toward you and hands about shoulder width apart.",
+      "Keep your ribs down and draw your elbows toward your sides.",
+      "Clear the bar without craning your neck, then lower slowly."
+    ],
+    "labels": [
+      "Underhand grip",
+      "Chin clears bar"
+    ]
+  },
+  {
+    "id": "t-bar-row",
+    "name": "T-Bar Row",
+    "group": "Back",
+    "cues": [
+      "Straddle the bar, hinge at your hips and set a firm grip on the handle.",
+      "Keep a steady back angle as you draw the handle toward your lower chest.",
+      "Lower until your arms straighten without letting the load pull you forward."
+    ],
+    "labels": [
+      "Arms long, hips back",
+      "Handle near torso"
+    ]
+  },
+  {
+    "id": "back-extension",
+    "name": "Back Extension",
+    "group": "Back",
+    "cues": [
+      "Lie face down with your arms by your sides. Keep your neck in line with your back.",
+      "Gently tighten your glutes and lift your chest just a few inches.",
+      "Keep your gaze down and lower softly. Use a small, comfortable range."
+    ],
+    "labels": [
+      "Chest on mat",
+      "Chest gently lifted"
+    ]
+  },
+  {
+    "id": "face-pull",
+    "name": "Face Pull",
+    "group": "Back",
+    "cues": [
+      "Set a rope at face height and take a small step back.",
+      "Pull the rope toward your face. Spread the ends until your hands are beside your temples.",
+      "Keep your ribs down as you straighten your arms."
+    ],
+    "labels": [
+      "Arms extended",
+      "Hands by temples"
+    ]
+  },
+  {
+    "id": "straight-arm-pulldown",
+    "name": "Straight-arm Pulldown",
+    "group": "Back",
+    "cues": [
+      "Grip a high cable attachment and hinge forward slightly.",
+      "Hold the hinge and a soft elbow bend as you sweep the handle toward your thighs.",
+      "Return to a comfortable overhead reach without arching your back."
+    ],
+    "labels": [
+      "Arms reach up",
+      "Bar by thighs"
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "name": "Overhead Press",
+    "group": "Shoulders",
+    "cues": [
+      "Start with the bar at your upper chest and wrists over elbows.",
+      "Brace your trunk, move your chin back slightly and press straight up.",
+      "Finish with the bar over midfoot and lower along the same path."
+    ],
+    "labels": [
+      "Bar at upper chest",
+      "Bar overhead"
+    ]
+  },
+  {
+    "id": "lateral-raise",
+    "name": "Lateral Raise",
+    "group": "Shoulders",
+    "cues": [
+      "Hold a light dumbbell in each hand with a small bend in your elbows.",
+      "Raise your arms slightly in front of your sides to about shoulder height.",
+      "Lower smoothly without shrugging or swinging."
+    ],
+    "labels": [
+      "Arms at sides",
+      "Arms at shoulder height"
+    ]
+  },
+  {
+    "id": "front-raise",
+    "name": "Front Raise",
+    "group": "Shoulders",
+    "cues": [
+      "Stand tall with the weight in front of your thighs.",
+      "Keep a slight elbow bend and lift forward to shoulder height.",
+      "Lower under control without leaning back."
+    ],
+    "labels": [
+      "Plate at thighs",
+      "Plate at shoulder height"
+    ]
+  },
+  {
+    "id": "reverse-fly",
+    "name": "Reverse Fly",
+    "group": "Shoulders",
+    "cues": [
+      "Sit and hinge forward, letting the dumbbells hang below your shoulders.",
+      "With softly bent elbows, open your arms out to your sides.",
+      "Bring the weights down slowly while keeping your torso still."
+    ],
+    "labels": [
+      "Weights hanging down",
+      "Arms open wide"
+    ]
+  },
+  {
+    "id": "arnold-press",
+    "name": "Arnold Press",
+    "group": "Shoulders",
+    "cues": [
+      "Start with the dumbbells near your shoulders and palms facing you.",
+      "Rotate your palms forward as you press up in one smooth motion.",
+      "Keep your ribs down and reverse the turn as the weights come down."
+    ],
+    "labels": [
+      "Palms facing you",
+      "Palms facing forward"
+    ]
+  },
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": "Dumbbell Shoulder Press",
+    "group": "Shoulders",
+    "cues": [
+      "Sit tall against the backrest with the weights at shoulder height.",
+      "Stack your wrists over your elbows and press overhead.",
+      "Lower smoothly without arching your lower back."
+    ],
+    "labels": [
+      "Weights by shoulders",
+      "Weights overhead"
+    ]
+  },
+  {
+    "id": "shrug",
+    "name": "Shrug",
+    "group": "Shoulders",
+    "cues": [
+      "Stand tall with dumbbells at your sides and your arms long.",
+      "Lift your shoulders straight toward your ears and pause briefly.",
+      "Lower slowly without rolling your shoulders."
+    ],
+    "labels": [
+      "Shoulders relaxed",
+      "Shoulders raised"
+    ]
+  },
+  {
+    "id": "upright-row",
+    "name": "Upright Row",
+    "group": "Shoulders",
+    "cues": [
+      "Hold the bar at your thighs with a shoulder-width overhand grip.",
+      "Lead with your elbows, keeping the bar close and your elbows below shoulder height.",
+      "Lower smoothly. Stop if you feel pinching."
+    ],
+    "labels": [
+      "Bar at thighs",
+      "Elbows below shoulders"
+    ]
+  },
+  {
+    "id": "barbell-curl",
+    "name": "Barbell Curl",
+    "group": "Biceps",
+    "cues": [
+      "Hold the bar with palms up and elbows close to your ribs.",
+      "Curl the bar without pushing your hips forward.",
+      "Lower until your elbows comfortably straighten."
+    ],
+    "labels": [
+      "Arms extended",
+      "Bar near chest"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Hammer Curl",
+    "group": "Biceps",
+    "cues": [
+      "Hold the dumbbells with palms facing each other and wrists straight.",
+      "Lift toward your shoulders while keeping your upper arms still.",
+      "Keep the same neutral grip as you lower."
+    ],
+    "labels": [
+      "Palms facing in",
+      "Thumbs near shoulders"
+    ]
+  },
+  {
+    "id": "triceps-pushdown",
+    "name": "Triceps Pushdown",
+    "group": "Triceps",
+    "cues": [
+      "Face the high pulley with your elbows tucked beside your ribs.",
+      "Press the handle down until your arms straighten, keeping your wrists neutral.",
+      "Bend only at your elbows as you return."
+    ],
+    "labels": [
+      "Elbows bent",
+      "Arms by thighs"
+    ]
+  },
+  {
+    "id": "preacher-curl",
+    "name": "Preacher Curl",
+    "group": "Biceps",
+    "cues": [
+      "Adjust the seat so your upper arms rest fully on the pad.",
+      "Curl the weight without lifting your elbows or shoulders off the support.",
+      "Lower smoothly and avoid forcing your elbows straight."
+    ],
+    "labels": [
+      "Arms long on pad",
+      "Bar near shoulders"
+    ]
+  },
+  {
+    "id": "overhead-triceps-extension",
+    "name": "Overhead Triceps Extension",
+    "group": "Triceps",
+    "cues": [
+      "Brace your trunk and hold one dumbbell with both hands. Keep your elbows near your ears.",
+      "With the weight safely behind your head, straighten your elbows to lift it overhead.",
+      "Lower slowly, keeping your upper arms steady and your ribs down."
+    ],
+    "labels": [
+      "Weight behind head",
+      "Arms overhead"
+    ]
+  },
+  {
+    "id": "skull-crusher",
+    "name": "Skull Crusher",
+    "group": "Triceps",
+    "cues": [
+      "Lie on a bench with the bar above your shoulders and a secure grip.",
+      "Keep your elbows steady and bend them slowly. Leave a clear gap between the bar and your head.",
+      "Extend your elbows slowly, keeping the bar under control."
+    ],
+    "labels": [
+      "Bar above shoulders",
+      "Elbows bent"
+    ]
+  },
+  {
+    "id": "concentration-curl",
+    "name": "Concentration Curl",
+    "group": "Biceps",
+    "cues": [
+      "Sit with feet apart and brace your upper arm against your inner thigh.",
+      "Curl the weight toward your shoulder without turning your torso.",
+      "Lower slowly to a comfortable stretch."
+    ],
+    "labels": [
+      "Weight near ankle",
+      "Weight near shoulder"
+    ]
+  },
+  {
+    "id": "triceps-dips",
+    "name": "Triceps Dips",
+    "group": "Triceps",
+    "cues": [
+      "Support yourself on parallel bars with a nearly upright torso.",
+      "Keep your elbows close as you lower through a comfortable range.",
+      "Push through the bars to straighten your arms without swinging."
+    ],
+    "labels": [
+      "Arms long, torso upright",
+      "Elbows bent back"
+    ]
+  },
+  {
+    "id": "cable-curl",
+    "name": "Cable Curl",
+    "group": "Biceps",
+    "cues": [
+      "Face a low pulley and hold the handle with palms up.",
+      "Keep your upper arms by your sides as you curl toward your shoulders.",
+      "Lower with steady tension and keep your torso still."
+    ],
+    "labels": [
+      "Handle near thighs",
+      "Handle near chest"
+    ]
+  },
+  {
+    "id": "dumbbell-curl",
+    "name": "Dumbbell Curl",
+    "group": "Biceps",
+    "cues": [
+      "Stand with a dumbbell in each hand and elbows beside your waist.",
+      "Curl toward your shoulders with palms turning upward.",
+      "Lower without letting the weights swing or your wrists fold."
+    ],
+    "labels": [
+      "Weights at sides",
+      "Palms turned up"
+    ]
+  },
+  {
+    "id": "barbell-squat",
+    "name": "Barbell Squat",
+    "group": "Legs",
+    "cues": [
+      "Set safety bars and rest the bar across your upper back. Brace before you descend.",
+      "Keep your feet flat as you bend your hips and knees together.",
+      "Drive the floor away and let your hips and chest rise together."
+    ],
+    "labels": [
+      "Bar across upper back",
+      "Hips lowered"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "Leg Press",
+    "group": "Legs",
+    "cues": [
+      "Rest your back and hips against the pad with feet about shoulder width apart.",
+      "Lower the sled until just before your pelvis would curl off the pad.",
+      "Press through both feet. Keep your knees in line with your toes and avoid snapping them straight."
+    ],
+    "labels": [
+      "Legs nearly straight",
+      "Knees bent"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "group": "Legs",
+    "cues": [
+      "Stand tall with soft knees, the bar against your thighs and your trunk braced.",
+      "Push your hips back, sliding the bar close to your legs until you feel a hamstring stretch.",
+      "Keep your spine steady as you drive your hips forward to stand tall."
+    ],
+    "labels": [
+      "Bar at thighs",
+      "Hips back, bar near shins"
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Leg Extension",
+    "group": "Legs",
+    "cues": [
+      "Line up your knees with the machine pivot and rest the pad above your ankles.",
+      "Keep your hips down as you straighten your knees smoothly.",
+      "Pause briefly, then lower without letting the stack slam."
+    ],
+    "labels": [
+      "Knees bent",
+      "Shins nearly horizontal"
+    ]
+  },
+  {
+    "id": "leg-curl",
+    "name": "Leg Curl",
+    "group": "Legs",
+    "cues": [
+      "Lie face down with your knees aligned to the pivot and the pad above your heels.",
+      "Bend your knees to bring your heels toward your hips.",
+      "Keep your hips on the pad and lower slowly to a comfortable stretch."
+    ],
+    "labels": [
+      "Legs extended",
+      "Heels toward hips"
+    ]
+  },
+  {
+    "id": "calf-raise",
+    "name": "Calf Raise",
+    "group": "Legs",
+    "cues": [
+      "Stand with the balls of your feet supported and hold on for balance.",
+      "Raise your heels as high as comfortable, keeping pressure even across your toes.",
+      "Pause, then lower slowly without bouncing at the bottom."
+    ],
+    "labels": [
+      "Heels lowered",
+      "Heels raised"
+    ]
+  },
+  {
+    "id": "walking-lunge",
+    "name": "Walking Lunge",
+    "group": "Legs",
+    "cues": [
+      "Stand tall with the weights beside your hips. Step forward with feet hip width apart.",
+      "Bend both knees, keeping your front heel grounded and knee in line with your foot.",
+      "Press through the front foot to rise and step through with the opposite leg."
+    ],
+    "labels": [
+      "Stand tall",
+      "Back knee low"
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
+    "group": "Legs",
+    "cues": [
+      "Hold a weight close to your chest and set your feet at a comfortable width.",
+      "Sit between your hips, keeping both heels down and knees tracking over toes.",
+      "Keep the weight close as you push the floor away and stand tall."
+    ],
+    "labels": [
+      "Weight at chest",
+      "Hips between knees"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "group": "Legs",
+    "cues": [
+      "Rest one foot on a low bench and plant your front foot far enough forward for balance.",
+      "Bend your front knee and lower your back knee toward the floor.",
+      "Keep your hips square and press through the whole front foot to stand."
+    ],
+    "labels": [
+      "Rear foot elevated",
+      "Front knee bent"
+    ]
+  },
+  {
+    "id": "front-squat",
+    "name": "Front Squat",
+    "group": "Legs",
+    "cues": [
+      "Rest the bar across the front of your shoulders with elbows high. Set the safety bars.",
+      "Brace and squat between your heels with your chest tall.",
+      "Keep your elbows up as you push through both feet and stand."
+    ],
+    "labels": [
+      "Elbows high",
+      "Hips low, chest up"
+    ]
+  },
+  {
+    "id": "hack-squat",
+    "name": "Hack Squat",
+    "group": "Legs",
+    "cues": [
+      "Set the safety stops and rest your back and shoulders against the pads.",
+      "Bend your knees in line with your toes and keep your heels down.",
+      "Press through the platform to rise without snapping your knees straight."
+    ],
+    "labels": [
+      "Legs nearly straight",
+      "Knees bent, heels down"
+    ]
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "group": "Legs",
+    "cues": [
+      "Plant your feet about shoulder width apart and turn your toes slightly out.",
+      "Bend your hips and knees together, lowering as far as you can with heels down.",
+      "Press through both feet to stand, keeping knees in line with toes."
+    ],
+    "labels": [
+      "Standing tall",
+      "Hips down and back"
+    ]
+  },
+  {
+    "id": "bicycle-crunch",
+    "name": "Bicycle Crunch",
+    "group": "Core",
+    "cues": [
+      "Lie on your back and support your head lightly. Lift your knees over your hips.",
+      "Turn one shoulder toward the opposite knee as you extend the other leg.",
+      "Alternate slowly, keeping your lower back against the floor and neck relaxed."
+    ],
+    "labels": [
+      "Knees over hips",
+      "Turn across your body"
+    ]
+  },
+  {
+    "id": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "group": "Core",
+    "cues": [
+      "Hang still from a secure bar. Engage your shoulders and brace your trunk.",
+      "Curl your pelvis toward your ribs. Raise both legs together toward hip height without swinging.",
+      "Lower slowly to a still hang. Bend your knees or shorten the lift if you start to swing."
+    ],
+    "labels": [
+      "Still hang",
+      "Legs at hip height"
+    ]
+  },
+  {
+    "id": "russian-twist",
+    "name": "Russian Twist",
+    "group": "Core",
+    "cues": [
+      "Sit with knees bent and heels down. Hold the weight close and lean back slightly.",
+      "Turn your rib cage and the weight together through a small, comfortable range.",
+      "Return through center and switch sides, keeping your hips still."
+    ],
+    "labels": [
+      "Weight centered",
+      "Torso rotated"
+    ]
+  },
+  {
+    "id": "mountain-climbers",
+    "name": "Mountain Climbers",
+    "group": "Core",
+    "cues": [
+      "Start in a high plank with hands under shoulders and body in a straight line.",
+      "Drive one knee toward your chest without lifting your hips.",
+      "Step or hop that foot back as the other knee comes forward."
+    ],
+    "labels": [
+      "High plank",
+      "One knee forward"
+    ]
+  },
+  {
+    "id": "burpees",
+    "name": "Burpees",
+    "group": "Core",
+    "cues": [
+      "From standing, squat and plant both hands. Step or jump back to the plank shown above.",
+      "Keep your trunk braced. Step or hop both feet forward under your hips.",
+      "Stand or jump with your arms overhead. Land softly with knees bent before the next rep."
+    ],
+    "labels": [
+      "High plank",
+      "Jump with arms up"
+    ]
+  },
+  {
+    "id": "cable-crunch",
+    "name": "Cable Crunch",
+    "group": "Core",
+    "cues": [
+      "Kneel facing a high pulley. Hold the rope near your face with your elbows bent.",
+      "Curl your ribs toward your pelvis as you breathe out. Avoid sitting back onto your heels.",
+      "Return slowly without pulling with your arms or arching your back."
+    ],
+    "labels": [
+      "Rope by face",
+      "Ribs toward hips"
+    ]
+  },
+  {
+    "id": "sit-ups",
+    "name": "Sit-ups",
+    "group": "Core",
+    "cues": [
+      "Lie on your back with knees bent and feet supported.",
+      "Exhale as you lift your shoulders and roll up toward your thighs.",
+      "Keep your neck relaxed and lower your back under control."
+    ],
+    "labels": [
+      "Back on mat",
+      "Torso lifted"
+    ]
+  },
+  {
+    "id": "ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "group": "Core",
+    "cues": [
+      "Kneel on a pad with the wheel under your shoulders. Tighten your glutes and brace.",
+      "Roll forward only as far as you can without your lower back sagging.",
+      "Keep your ribs down and draw the wheel back beneath your shoulders."
+    ],
+    "labels": [
+      "Wheel below shoulders",
+      "Brace and reach"
+    ]
+  },
+  {
+    "id": "jumping-jacks",
+    "name": "Jumping Jacks",
+    "group": "Cardio",
+    "cues": [
+      "Stand tall with feet together and arms resting by your sides.",
+      "Hop your feet apart as you raise your arms in a comfortable arc.",
+      "Hop back to the start, landing softly with knees slightly bent."
+    ],
+    "labels": [
+      "Feet together",
+      "Feet apart, arms high"
+    ]
+  },
+  {
+    "id": "jump-rope",
+    "name": "Jump Rope",
+    "group": "Cardio",
+    "cues": [
+      "Stand tall with elbows close to your sides and hands just outside your hips.",
+      "Turn the rope with your wrists. Hop just high enough to let the rope pass under your feet.",
+      "Land lightly under your hips and keep a steady rhythm."
+    ],
+    "labels": [
+      "Rope overhead",
+      "Small hop"
+    ]
+  },
+  {
+    "id": "box-jumps",
+    "name": "Box Jumps",
+    "group": "Cardio",
+    "cues": [
+      "Choose a low, stable box. Stand close enough to land with your entire foot on top.",
+      "Dip at the hips and knees, swing your arms forward and jump with both legs.",
+      "Land quietly with knees tracking over toes. Stand fully, then step down."
+    ],
+    "labels": [
+      "Hips loaded",
+      "Land on both feet"
+    ]
+  },
+  {
+    "id": "high-knees",
+    "name": "High Knees",
+    "group": "Cardio",
+    "cues": [
+      "Stand upright with your feet under your hips and elbows bent.",
+      "Lift one knee toward hip height and bring the opposite arm forward. Stay tall.",
+      "Alternate with light landings under your hips. March to reduce impact."
+    ],
+    "labels": [
+      "Stand tall",
+      "Knee and opposite arm up"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "Hip Thrust",
+    "group": "Glutes",
+    "cues": [
+      "Brace a stable bench against a wall and rest your upper back on its edge. Plant your feet.",
+      "Press through your feet until your shoulders, hips and knees line up and your shins are vertical.",
+      "Keep your ribs down as you squeeze your glutes and lower your hips under control."
+    ],
+    "labels": [
+      "Hips lowered",
+      "Hips level"
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute Bridge",
+    "group": "Glutes",
+    "cues": [
+      "Lie on your back with knees bent and feet flat. If using a band, place it above your knees.",
+      "Push through your feet and lift your hips, keeping your knees over your feet.",
+      "Pause with your hips extended, then lower without arching your back."
+    ],
+    "labels": [
+      "Hips on mat",
+      "Hips lifted"
+    ]
+  },
+  {
+    "id": "cable-kickback",
+    "name": "Cable Kickback",
+    "group": "Glutes",
+    "cues": [
+      "Secure an ankle strap to a low pulley and hold the frame for balance.",
+      "With a soft standing knee, press the working leg back from the hip.",
+      "Keep your pelvis square and bring the leg back without swinging or arching."
+    ],
+    "labels": [
+      "Feet together",
+      "Leg extended back"
+    ]
+  },
+  {
+    "id": "step-ups",
+    "name": "Step-ups",
+    "group": "Glutes",
+    "cues": [
+      "Place one whole foot on a stable step and keep your hips level.",
+      "Press through the raised foot to stand, using minimal push from the lower foot.",
+      "Lower slowly until your trailing foot touches down, then repeat or switch sides."
+    ],
+    "labels": [
+      "One foot on step",
+      "Stand on step"
+    ]
+  },
+  {
+    "id": "cat-cow",
+    "name": "Cat-Cow",
+    "group": "Mobility",
+    "cues": [
+      "Start on hands and knees with hands under shoulders and knees under hips.",
+      "Inhale, tip your pelvis forward and gently lift your chest. Keep your neck long.",
+      "Exhale and round your back, letting your head follow the curve."
+    ],
+    "labels": [
+      "Cow \u00b7 chest open",
+      "Cat \u00b7 back rounded"
+    ]
+  },
+  {
+    "id": "hip-circles",
+    "name": "Hip Circles",
+    "group": "Mobility",
+    "cues": [
+      "Stand with feet about shoulder width apart, knees soft and hands on hips.",
+      "Shift your hips to one side. Trace a small circle forward, across to the other side and back.",
+      "Keep both feet planted and your shoulders level. Return to center and reverse direction."
+    ],
+    "labels": [
+      "Hips centered",
+      "Shift to one side"
+    ]
+  },
+  {
+    "id": "arm-circles",
+    "name": "Arm Circles",
+    "group": "Mobility",
+    "cues": [
+      "Stand tall with one hand on your hip. Reach the other arm forward.",
+      "Sweep that arm up, back and down, then forward to complete the circle. Keep your torso still.",
+      "Use a smaller circle if overhead motion is uncomfortable. Reverse and switch arms."
+    ],
+    "labels": [
+      "Reach forward",
+      "Sweep overhead"
+    ]
+  },
+  {
+    "id": "shoulder-rolls",
+    "name": "Shoulder Rolls",
+    "group": "Mobility",
+    "cues": [
+      "Stand tall with your arms relaxed and your gaze forward.",
+      "Lift your shoulders gently, then roll them back and down to complete the circle.",
+      "Keep your neck still and reverse direction after a few smooth circles."
+    ],
+    "labels": [
+      "Shoulders relaxed",
+      "Shoulders lifted"
+    ]
+  }
+]

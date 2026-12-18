@@ -1,0 +1,59 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": false,
+  "minify": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./out",
+    "run_worker_first": [
+      "/api/*",
+      "/gym-owner",
+      "/gym-owner/"
+    ]
+  },
+  "name": "vyora-v2-local",
+  "vars": {
+    "VYORA_PUBLIC_URL": "http://localhost:8787"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vyora-v2-local",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "vyora-v2-staging",
+      "vars": {
+        "VYORA_PUBLIC_URL": "https://vyora-v2-staging.manideep-reviews.workers.dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "vyora-v2-staging",
+          "database_id": "4dfd11b1-726e-4924-8772-8b48ec4832bc",
+          "migrations_dir": "drizzle"
+        }
+      ]
+    },
+    "production": {
+      "name": "vyora-v2-production",
+      "vars": {
+        "VYORA_PUBLIC_URL": "https://vyora-v2-production.manideep-reviews.workers.dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "vyora-v2-production",
+          "database_id": "427ddc80-dd5a-4f2d-afe9-14ad12e5f428",
+          "migrations_dir": "drizzle"
+        }
+      ]
+    }
+  }
+}
