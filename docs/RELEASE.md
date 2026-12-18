@@ -1,8 +1,8 @@
 # Vyora web release • 18 December 2026
 
-The web app was deployed to two new Cloudflare Workers. Each has its own D1 database. The original hosted site and the main branch at 5cf0ee1a7d644e3fe6120c87455794c02d3a401d remain in place. There was no DNS change, live member transfer, production account creation, mail send, billing change or store publication.
+The web app was deployed to two new Cloudflare Workers. Each has its own D1 database. The original hosted site and the main branch at 5cf0ee1a7d644e3fe6120c87455794c02d3a401d remain in place. The release left production empty for a separate owner handover. There was no DNS change, live member transfer, mail send, billing change or store publication.
 
-**Production starts with a private one-time setup.** The administrator should open [gym owner setup](https://vyora-v2-production.manideep-reviews.workers.dev/gym-owner), use the separately provisioned code and choose personal credentials. Only the digest is deployed. Save credentials in a password manager. If the code is unavailable, follow [provisioning](OPERATIONS.md) for an unclaimed installation. The owner can create password members immediately. If bringing an existing gym database across, plan the [identity and device migration](DATA.md#origin-migration) before claiming a new owner.
+**Production owner setup is complete.** After the release, the deployment administrator provisioned the owner account with the one-time activation code. Verification included a fresh login, the owner-only member list and approval queue, and logout followed by a rejected session check. D1 confirmed one enabled owner and a closed bootstrap. Use [ordinary sign-in](https://vyora-v2-production.manideep-reviews.workers.dev/#today) for this deployment. The [provisioning procedure](OPERATIONS.md) applies to fresh installations. Preserve the existing identity and vault for recovery.
 
 |Deployment|Live check and revision|
 |---|---|
@@ -16,7 +16,7 @@ The web app was deployed to two new Cloudflare Workers. Each has its own D1 data
 
 ## What the checks establish
 
-Tested means the listed cases passed. Other controls in a group may still need manual review. Local identities and fake mail were confined to tests. Live D1 validation used password accounts on staging. Production testing deliberately stayed anonymous.
+Tested means the listed cases passed. Other controls in a group may still need manual review. Local identities and fake mail were confined to tests. Live D1 validation used password accounts on staging. Initial production checks were anonymous. The owner handover checks above followed activation.
 
 |Area|Status|Evidence or remaining work|
 |---|---|---|
@@ -77,6 +77,6 @@ On staging, deployment 90616a6e-5ac2-4569-b2c0-44e31a2e9f2a rolled back to the e
 
 ### First decisions after handover
 
-1. For a new gym, claim setup once. Create and disable a disposable password account before admitting members. For a migrating gym, preserve the old identity database and device backups first.
+1. Use the existing owner login to manage membership. Keep disposable accounts on staging. For a migrating gym, preserve the old identity database and device backups first.
 2. Complete Google Cloud authentication with a project administrator. Enable Google first on staging and verify a real new subject, waiting browser, decision and callback before production. No redirect URI is used. The exact JavaScript origins are in [operations](OPERATIONS.md#google-configuration).
 3. Treat provider delivery, native distribution, scheduled background sync, hardware QA and actual data transfer as separate open gates. Keep optional reminders and mail off until the relevant owner opts in.

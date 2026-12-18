@@ -4,9 +4,9 @@ A single-gym planner, workout log and progress tracker. The browser downloads a 
 
 [Release evidence](docs/RELEASE.md) · [Setup and rollback](docs/OPERATIONS.md) · [API](docs/API.md) · [Architecture and recovery](docs/DATA.md) · [Parity checklist](docs/PARITY.md) · [Asset inventory](docs/assets.csv) · [Mobile](docs/MOBILE.md)
 
-[Open production](https://vyora-v2-production.manideep-reviews.workers.dev/#today) · [Claim an unprovisioned gym](https://vyora-v2-production.manideep-reviews.workers.dev/gym-owner) · [Staging](https://vyora-v2-staging.manideep-reviews.workers.dev/)
+[Open production](https://vyora-v2-production.manideep-reviews.workers.dev/#today) · [Staging](https://vyora-v2-staging.manideep-reviews.workers.dev/)
 
-The deployed gym has a private setup credential. The local instructions below create a separate test gym. A local code cannot activate production. Existing users changing origins should [back up first](docs/DATA.md#origin-migration).
+Owner setup is complete on production. Sign in with the gym account and open Profile → Manage members to grant access. The local instructions below create a separate test gym. A local code cannot activate production. Existing users changing origins should [back up first](docs/DATA.md#origin-migration).
 
 ## First run
 
