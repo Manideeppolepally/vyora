@@ -13,6 +13,8 @@ function get(path, post = false) {
       '--max-time',
       '25',
       '-i',
+      '--suppress-connect-headers',
+      '--fail',
       ...(post
         ? [
             '-H',
@@ -29,15 +31,12 @@ function get(path, post = false) {
     ],
     { maxBuffer: 5000000 },
   )
-  const split = out.indexOf(
-    '\r\n\r\n',
-    out.indexOf('HTTP/', 7) > 0 && out.indexOf('HTTP/', 7) < 80
-      ? out.indexOf('HTTP/', 7)
-      : 0,
-  )
+  const split = out.indexOf('\r\n\r\n')
+  assert.ok(split > 0, 'Expected HTTP headers')
   const head = out.subarray(0, split).toString(),
     body = out.subarray(split + 4)
-  assert.match(head, /HTTP\/[.0-9]+ 200/)
+  assert.match(head, /^HTTP\/[.0-9]+ 200\b/)
+  assert.ok(body.length, 'Empty response for ' + path)
   console.log(path, body.length, 'bytes')
   return { head, body }
 }

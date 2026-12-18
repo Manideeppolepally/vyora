@@ -289,3 +289,54 @@ test('encrypted fallback, failed saves, stale tabs, account isolation and corrup
   expect(await p.evaluate((k) => localStorage.getItem(k), key)).toBe('{broken')
   await ctx.close()
 })
+
+test('move a protected backup to a second origin without sharing browser storage', async ({
+  browser,
+}) => {
+  const original = await gym()
+  await original.activate()
+  const moved = await gym(original.db)
+  moved.env.VYORA_PUBLIC_URL = 'http://127.0.0.1:8787'
+  async function signIn(g: typeof original) {
+    const ctx = await browser.newContext({
+      serviceWorkers: 'block',
+      reducedMotion: 'reduce',
+    })
+    await fixture(ctx, g)
+    const page = await ctx.newPage()
+    await page.goto(g.env.VYORA_PUBLIC_URL + '/')
+    await labelInput(page, 'username').fill('owner')
+    await labelInput(page, 'password').fill(password)
+    await button(page, 'Log in').click()
+    await expect(page.locator('h1')).toContainText('Today')
+    await page.goto(new URL('/#steps', page.url()).href)
+    return page
+  }
+  const oldPage = await signIn(original)
+  await oldPage.context().setOffline(true)
+  await labelInput(oldPage, 'steps').fill('7812')
+  await button(oldPage, 'Save readings').click()
+  await expect(oldPage.getByText('Activity saved')).toBeVisible()
+  await oldPage.context().setOffline(false)
+  await oldPage.goto(new URL('/#settings', oldPage.url()).href)
+  const secret = randomBytes(24).toString('hex')
+  const pass = '12+ characters for protected backups'
+  await oldPage.getByPlaceholder(pass).fill(secret)
+  const download = oldPage.waitForEvent('download')
+  await button(oldPage, 'Export backup').click()
+  const path = await (await download).path()
+  const next = await signIn(moved)
+  await expect(labelInput(next, 'steps')).toHaveValue('')
+  await next.goto(new URL('/#settings', next.url()).href)
+  await next.getByPlaceholder(pass).fill(secret)
+  await next.locator('input[accept=".json"]').setInputFiles(path)
+  await button(next, 'Import backup').click()
+  await button(next, 'Confirm restore').click()
+  await expect(next.getByText('Backup restored')).toBeVisible()
+  for (const page of [oldPage, next]) {
+    await page.goto(new URL('/#steps', page.url()).href)
+    await page.reload()
+    await expect(labelInput(page, 'steps')).toHaveValue('7812')
+    await page.context().close()
+  }
+})
